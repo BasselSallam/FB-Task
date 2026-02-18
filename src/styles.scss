@@ -1,1 +1,36 @@
-/* You can add global styles to this file, and also import other style files */
+/* SCSS Variables implemented as CSS Custom Properties for runtime usage */
+:root {
+    --primary-color: #2563eb;
+    --secondary-color: #64748b;
+    --danger-color: #ef4444;
+    --success-color: #22c55e;
+    --background-card: #ffffff;
+    --border-color: #e2e8f0;
+    --spacing-md: 1rem;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+/* Global Form Styles */
+input,
+select {
+    transition: all 0.2s;
+    outline: none;
+
+    &:focus {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+}
+
+.btn {
+    transition: transform 0.1s;
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
