@@ -1,0 +1,108 @@
+
+<div [formGroup]="group()" class="bg-white p-4 rounded-lg border border-gray-200 md:border-0 md:p-0 md:bg-transparent">
+  
+  <!-- Mobile Label -->
+  <div class="md:hidden mb-2 font-semibold text-gray-700">Field #{{ index() + 1 }}</div>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+    
+    <!-- Field Name Input -->
+    <div class="md:col-span-3">
+      <label class="block text-xs font-medium text-gray-500 mb-1 md:hidden">Field Name</label>
+      <input 
+        type="text" 
+        formControlName="fieldName"
+        placeholder="e.g. userAge"
+        class="w-full px-3 py-2 bg-white border rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow duration-300 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.15)]"
+        [class.border-red-300]="hasError('fieldName', 'required') || hasError('fieldName', 'minlength')"
+      >
+      @if (hasError('fieldName', 'required')) {
+        <p class="mt-1 text-xs text-red-500">Name is required</p>
+      }
+    </div>
+
+    <!-- Type Selection -->
+    <div class="md:col-span-3">
+      <label class="block text-xs font-medium text-gray-500 mb-1 md:hidden">Type</label>
+      <div class="relative">
+        <select 
+          formControlName="type"
+          class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 appearance-none cursor-pointer transition-shadow duration-300 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.15)]">
+          @for (option of typeOptions; track option) {
+            <option [value]="option">{{ option | titlecase }}</option>
+          }
+        </select>
+        <!-- Custom Arrow Icon -->
+        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conditional Value Input -->
+    <div class="md:col-span-5">
+      <label class="block text-xs font-medium text-gray-500 mb-1 md:hidden">Default Value</label>
+      
+      @switch (group().get('type')?.value) {
+        
+        <!-- Boolean Case -->
+        @case ('boolean') {
+          <select 
+            formControlName="value"
+            class="w-full px-3 py-2 bg-white border border-gray-300 rounded-md text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow duration-300 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.15)]">
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+          </select>
+        }
+        
+        <!-- Number Case -->
+        @case ('number') {
+          <input 
+            type="number" 
+            formControlName="value"
+            placeholder="Max 1000"
+            class="w-full px-3 py-2 bg-white border rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow duration-300 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.15)]"
+            [class.border-red-300]="hasError('value', 'max') || hasError('value', 'required')"
+          >
+          @if (hasError('value', 'max')) {
+            <p class="mt-1 text-xs text-red-500">Value cannot exceed 1000</p>
+          }
+        }
+
+        <!-- String Case (Default) -->
+        @default {
+          <input 
+            type="text" 
+            formControlName="value"
+            placeholder="Max 100 chars"
+            class="w-full px-3 py-2 bg-white border rounded-md text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-shadow duration-300 ease-in-out hover:shadow-[0_0_10px_rgba(0,0,0,0.15)]"
+            [class.border-red-300]="hasError('value', 'maxlength') || hasError('value', 'required')"
+          >
+          @if (hasError('value', 'maxlength')) {
+            <p class="mt-1 text-xs text-red-500">Max 100 characters allowed</p>
+          }
+        }
+      }
+      
+      @if (hasError('value', 'required')) {
+        <p class="mt-1 text-xs text-red-500">Value is required</p>
+      }
+    </div>
+
+    <!-- Actions -->
+    <div class="md:col-span-1 flex justify-center pt-2 md:pt-1">
+      <button 
+        type="button"
+        (click)="remove.emit(index())"
+        class="text-gray-400 hover:text-red-500 transition-colors p-1.5 rounded-full hover:bg-red-50"
+        title="Remove Field">
+        <span class="sr-only">Delete</span>
+        <!-- Trash Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</div>
