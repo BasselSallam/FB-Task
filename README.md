@@ -1,59 +1,90 @@
-# DynamicForm
+# Dynamic Form Builder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.1.
+A modern, responsive Dynamic Form Builder built with **Angular 20** and **Tailwind CSS**. This application allows users to dynamically define form fields, validate data, and simulate API interactions.
 
-## Development server
+## 🚀 Features
 
-To start a local development server, run:
+- **Dynamic Field Management**: Add or remove fields on the fly.
+- **Smart Validation**: 
+    - `String`: Character limit validation (max 100).
+    - `Number`: Range validation (max 1000).
+    - `Boolean`: Simple toggle/select.
+- **Mock API Integration**: Simulates `POST` (Create) and `PUT` (Update) operations with a fake backend service.
+- **Request Logging**: Real-time visualization of the JSON payload sent to the "server".
+- **Responsive Design**: Fully optimized for mobile, tablet, and desktop using Tailwind CSS.
+- **Modern Angular**: High-performance rendering using Standalone Components and Signals.
 
-```bash
-ng serve
+## 🛠️ Tech Stack
+
+- **Framework**: Angular 20.2.0
+- **Styling**: Tailwind CSS (via CDN)
+- **State Management**: Angular Signals
+- **Forms**: Reactive Forms (FormArray)
+- **Typography**: Inter (Google Fonts)
+
+## 📂 Project Structure
+
+```text
+src/
+├── app/
+│   ├── components/
+│   │   ├── builder/        # Main Form Builder container
+│   │   ├── field-row/      # Individual dynamic field row component
+│   │   ├── layout/         # Shared Header and Footer
+│   │   └── request-log/    # API request tracking visualization
+│   ├── models/             # TypeScript interfaces and types
+│   ├── services/           # Mock API service for POST/PUT simulations
+│   ├── app.component.ts    # Root component
+│   ├── app.config.ts       # Provider configuration (Routing, Error Handlers)
+│   └── app.routes.ts       # Application routing setup
+├── assets/                 # Static assets
+├── index.html              # Main HTML entry (Tailwind & Fonts included)
+└── main.ts                 # Bootstrap logic
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🏁 Getting Started
 
-## Code scaffolding
+### Prerequisites
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- [Node.js](https://nodejs.org/) (Project uses Angular 20, so Node 18+ is recommended)
+- [Angular CLI](https://angular.io/cli) (`npm install -g @angular/cli`)
 
-```bash
-ng generate component component-name
-```
+### Installation
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+1. **Clone the repository**:
+   ```bash
+   git clone <repository-url>
+   cd dynamic-form
+   ```
 
-```bash
-ng generate --help
-```
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-## Building
+### Running Locally
 
-To build the project run:
+1. **Start the development server**:
+   ```bash
+   npm start
+   # OR
+   ng serve
+   ```
 
-```bash
-ng build
-```
+2. **Open your browser**:
+   Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 📝 Usage
 
-## Running unit tests
+1. Click **"+ Add Field"** to add a new row to the form.
+2. Enter the **Field Name**, select a **Type**, and provide a **Value**.
+3. Observe the validation errors if requirements aren't met (e.g., empty names, too many characters).
+4. Click **"Save Configuration"** to trigger a mock API call.
+5. Review the **API Request Log** on the right side to see the generated JSON structure.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## 📜 Development Scripts
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `npm start`: Runs the app in development mode.
+- `npm run build`: Builds the app for production in the `dist/` directory.
+- `npm test`: Executes unit tests via Karma.
+- `ng generate component name`: Scaffolds a new component.
